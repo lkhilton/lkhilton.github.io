@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gran Fondo">
+<title>RBC Whistler Gran Fondo — Training Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a1628;
+    --bg2: #1a2d4a;
+    --bg3: #0d2438;
+    --text: #e8e0d4;
+    --muted: #7a9ab4;
+    --accent-blue: #7aafdf;
+    --accent-gold: #f0d070;
+    --accent-green: #7adfa8;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'EB Garamond', serif;
+    background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 40%, var(--bg3) 100%);
+    min-height: 100vh;
+    color: var(--text);
+    padding-bottom: calc(60px + var(--safe-bottom));
+    padding-top: var(--safe-top);
+  }
+
+  mono { font-family: 'Space Mono', monospace; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: calc(36px + var(--safe-top)) 20px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(100,160,255,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(255,120,60,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: clamp(22px, 6vw, 40px);
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: #a0bcd4;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  .phase-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .phase-pill {
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 7px 12px;
+    text-align: left;
+    font-size: 11px;
+  }
+  .phase-pill-header {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 2px;
+  }
+  .phase-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .phase-pill-label { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: bold; }
+  .phase-pill-desc { font-size: 10px; color: #9ab0c4; }
+
+  /* COLLAPSIBLE PANELS */
+  .panel-wrap { max-width: 760px; margin: 16px auto 0; padding: 0 14px; }
+
+  .panel-btn {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,200,100,0.3);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    color: var(--accent-gold);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    -webkit-appearance: none;
+    transition: border-radius 0.2s;
+  }
+  .panel-btn.open { border-radius: 10px 10px 0 0; }
+  .panel-btn.green { color: var(--accent-green); border-color: rgba(100,200,150,0.4); }
+  .panel-content {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,200,100,0.2);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    display: none;
+  }
+  .panel-content.open { display: block; }
+  .panel-content.green-border { border-color: rgba(100,200,150,0.2); }
+
+  /* FOOD TABLE */
+  .food-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .food-cell {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 12px;
+  }
+  .food-cell:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.05); }
+  .food-cell-top { display: flex; align-items: center; gap: 5px; margin-bottom: 2px; }
+  .food-name { font-weight: bold; color: var(--accent-gold); font-size: 12px; }
+  .food-carbs {
+    margin-left: auto;
+    background: rgba(255,200,100,0.15);
+    color: var(--accent-gold);
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    white-space: nowrap;
+  }
+  .food-serving { font-size: 10px; color: #7a9aaa; margin-left: 20px; }
+  .food-note { font-size: 10px; color: #6a8898; margin-left: 20px; font-style: italic; }
+  .food-footer { padding: 8px 12px; font-size: 10px; color: #6a8898; border-top: 1px solid rgba(255,255,255,0.08); }
+
+  /* CHECK-IN */
+  .checkin-body { padding: 16px; }
+  .checkin-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--accent-green);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .checkin-desc { font-size: 13px; color: #b0cad8; line-height: 1.7; margin-bottom: 16px; }
+  .reads-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(100,200,150,0.05); border-radius: 8px; padding: 12px; margin-bottom: 14px; }
+  .reads-item { display: flex; gap: 6px; align-items: flex-start; }
+  .reads-label { font-size: 11px; color: #cce8d8; font-family: 'Space Mono', monospace; }
+  .reads-sub { font-size: 10px; color: #6a9a88; }
+  .fit-steps-btn {
+    background: none;
+    border: 1px solid rgba(100,200,150,0.25);
+    border-radius: 6px;
+    padding: 7px 11px;
+    cursor: pointer;
+    color: var(--accent-green);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    -webkit-appearance: none;
+  }
+  .fit-steps { display: none; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .fit-steps.open { display: flex; }
+  .fit-step-block { background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+  .fit-step-device { font-size: 11px; color: var(--accent-green); font-family: 'Space Mono', monospace; margin-bottom: 6px; }
+  .fit-step-line { font-size: 11px; color: #9abcb0; line-height: 1.6; padding-left: 14px; position: relative; }
+  .fit-step-line::before { content: attr(data-n) '.'; position: absolute; left: 0; color: var(--accent-green); font-family: 'Space Mono', monospace; }
+  .checkin-prompts { margin-bottom: 14px; }
+  .prompt-line { font-size: 12px; color: #9abcb0; line-height: 1.6; padding-left: 14px; position: relative; margin-bottom: 2px; }
+  .prompt-line::before { content: '›'; position: absolute; left: 0; color: var(--accent-green); }
+  .template-box {
+    background: rgba(0,0,0,0.4);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #7aaa98;
+    line-height: 1.8;
+    margin-bottom: 10px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    -webkit-user-select: all;
+    user-select: all;
+  }
+  .copy-btn {
+    background: rgba(100,200,150,0.1);
+    border: 1px solid rgba(100,200,150,0.4);
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    color: #5abf88;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    -webkit-appearance: none;
+    transition: all 0.15s;
+  }
+  .copy-btn.copied { background: rgba(100,200,150,0.2); color: var(--accent-green); }
+  .copy-hint { font-size: 10px; color: #4a7a68; font-style: italic; margin-top: 7px; }
+
+  /* FILTERS */
+  .filters {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    padding: 16px 14px 6px;
+    justify-content: center;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .filter-btn {
+    padding: 5px 13px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.04);
+    color: #8aaccb;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+    -webkit-appearance: none;
+    transition: all 0.15s;
+  }
+
+  /* WEEK CARDS */
+  .weeks { max-width: 760px; margin: 0 auto; padding: 10px 14px; }
+  .week-card {
+    margin-bottom: 9px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .week-card.open { background: rgba(255,255,255,0.05); }
+
+  .week-header {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    color: var(--text);
+    -webkit-appearance: none;
+  }
+  .week-num {
+    min-width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .week-meta { flex: 1; min-width: 0; }
+  .week-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .week-title { font-size: 14px; font-weight: 600; color: #fff; }
+  .week-phase-badge {
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .week-dates { font-size: 11px; color: var(--muted); margin-top: 2px; font-family: 'Space Mono', monospace; }
+  .week-chevron { font-size: 16px; opacity: 0.7; transition: transform 0.2s; flex-shrink: 0; }
+  .week-card.open .week-chevron { transform: rotate(90deg); }
+
+  .week-body { display: none; }
+  .week-card.open .week-body { display: block; }
+
+  /* TABS */
+  .tab-bar {
+    display: flex;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 9px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #5a8aaa;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    -webkit-appearance: none;
+    transition: all 0.15s;
+  }
+  .tab-btn.active { border-bottom-color: currentColor; }
+
+  .tab-panel { display: none; padding: 12px 16px 16px; }
+  .tab-panel.active { display: block; }
+
+  /* TRAINING TAB */
+  .focus-box {
+    border-left: 3px solid currentColor;
+    border-radius: 0 6px 6px 0;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+  .ride-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 7px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .ride-dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+  .ride-type { font-size: 11px; font-family: 'Space Mono', monospace; margin-bottom: 3px; }
+  .ride-desc { font-size: 13px; color: #b8cede; line-height: 1.5; }
+  .info-row {
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 9px;
+    font-size: 13px;
+    color: #b8cede;
+    line-height: 1.5;
+  }
+  .info-row-label { font-size: 9px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; font-family: 'Space Mono', monospace; margin-bottom: 3px; }
+
+  /* FUELING TAB */
+  .fueling-goal {
+    background: rgba(255,200,80,0.08);
+    border-left: 3px solid #f0c040;
+    border-radius: 0 6px 6px 0;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #e8d080;
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .ride-fuel {
+    margin-bottom: 12px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ride-fuel-header {
+    padding: 7px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .ride-fuel-name { font-size: 11px; font-family: 'Space Mono', monospace; font-weight: bold; }
+  .fuel-badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-family: 'Space Mono', monospace;
+  }
+  .fuel-badge.green { color: #7adfb0; background: rgba(100,220,160,0.12); }
+  .fuel-badge.blue { color: #7ab4df; background: rgba(100,180,220,0.12); }
+  .ride-fuel-body { padding: 9px 12px; }
+  .pack-label { font-size: 9px; color: #5a7a8a; letter-spacing: 1px; text-transform: uppercase; font-family: 'Space Mono', monospace; margin-bottom: 5px; }
+  .kit-item { font-size: 12px; color: #b0cad8; line-height: 1.6; padding-left: 12px; position: relative; margin-bottom: 2px; }
+  .kit-item::before { content: '·'; position: absolute; left: 0; color: #f0c040; }
+  .timing-row { font-size: 11px; color: #7ab4df; background: rgba(100,150,220,0.1); border-radius: 6px; padding: 5px 9px; margin: 7px 0 5px; font-family: 'Space Mono', monospace; line-height: 1.5; }
+  .tip-row { font-size: 12px; color: #a0c8a0; font-style: italic; border-left: 2px solid rgba(100,200,100,0.3); padding-left: 9px; line-height: 1.5; }
+
+  /* RACE DAY */
+  .race-day-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #e65100;
+    text-transform: uppercase;
+    margin: 18px 0 10px;
+  }
+  .race-section {
+    margin-bottom: 12px;
+    background: rgba(230,80,0,0.06);
+    border: 1px solid rgba(230,80,0,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .race-section-header { background: rgba(230,80,0,0.15); padding: 7px 12px; font-size: 11px; color: #ff9060; font-family: 'Space Mono', monospace; font-weight: bold; }
+  .race-section-body { padding: 9px 12px; }
+  .race-item { font-size: 12px; color: #c8b8a8; line-height: 1.7; padding-left: 12px; position: relative; }
+  .race-item::before { content: '›'; position: absolute; left: 0; color: #ff9060; }
+
+  /* FOOTER */
+  .footer { max-width: 760px; margin: 20px auto 0; padding: 0 14px; }
+  .footer-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .footer-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 3px; color: var(--accent-blue); text-transform: uppercase; margin-bottom: 12px; }
+  .principles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .principle { display: flex; gap: 8px; }
+  .principle-icon { font-size: 16px; line-height: 1; }
+  .principle-title { font-size: 11px; color: var(--accent-blue); font-family: 'Space Mono', monospace; margin-bottom: 3px; }
+  .principle-text { font-size: 12px; color: #8aacbe; line-height: 1.5; }
+
+  @media (max-width: 400px) {
+    .food-grid { grid-template-columns: 1fr; }
+    .food-cell:nth-child(odd) { border-right: none; }
+    .reads-grid { grid-template-columns: 1fr; }
+    .principles-grid { grid-template-columns: 1fr; }
+    .phase-pills { gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-eyebrow">13-Week Training Plan</div>
+  <h1>RBC Whistler Gran Fondo</h1>
+  <div class="header-sub">Vancouver to Whistler · 122 km · 2,300 m · September 12, 2026</div>
+  <div class="phase-pills" id="phasePills"></div>
+</div>
+
+<!-- FOOD PANEL -->
+<div class="panel-wrap">
+  <button class="panel-btn" id="foodBtn" onclick="togglePanel('foods','foodBtn')">
+    <span>🍌 Food and Carb Reference</span><span id="foodToggle" style="opacity:0.7">show</span>
+  </button>
+  <div class="panel-content" id="foods">
+    <div class="food-grid" id="foodGrid"></div>
+    <div class="food-footer">Carb values are approximate. Weigh homemade Rice Krispie squares once and calculate from your recipe.</div>
+  </div>
+</div>
+
+<!-- CHECK-IN PANEL -->
+<div class="panel-wrap" style="margin-top:10px">
+  <button class="panel-btn green" id="checkinBtn" onclick="togglePanel('checkin','checkinBtn','green')">
+    <span>📡 Weekly Check-In — Share Garmin .fit files to adapt your plan</span>
+    <span id="checkinToggle" style="opacity:0.7">show</span>
+  </button>
+  <div class="panel-content green-border" id="checkin">
+    <div class="checkin-body">
+      <div class="checkin-label">How it works</div>
+      <div class="checkin-desc">At the end of each week, open a new Claude chat and share your Garmin <code style="background:rgba(255,255,255,0.1);padding:1px 5px;border-radius:3px;font-size:11px">.fit</code> files along with the check-in template below. Claude will read your actual ride data — heart rate zones, elevation, duration, pace — and suggest adjustments to the upcoming week.</div>
+
+      <div class="checkin-label">What Claude reads from your .fit files</div>
+      <div class="reads-grid" id="readsGrid"></div>
+
+      <button class="fit-steps-btn" onclick="toggleFitSteps()">
+        <span>📲</span> How to export .fit files from Garmin <span id="fitChevron">▼</span>
+      </button>
+      <div class="fit-steps" id="fitSteps"></div>
+
+      <div class="checkin-label">Questions to answer in your check-in</div>
+      <div class="checkin-prompts" id="checkinPrompts"></div>
+
+      <div class="checkin-label">Check-in template — copy and paste into a new Claude chat</div>
+      <div class="template-box" id="templateBox"></div>
+      <button class="copy-btn" id="copyBtn" onclick="copyTemplate()">Copy template</button>
+      <div class="copy-hint">Then open a new Claude chat → paste the template → attach your .fit files → Claude will read your data and adapt next week's plan.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE FILTERS -->
+<div class="filters" id="filters"></div>
+
+<!-- WEEK CARDS -->
+<div class="weeks" id="weeks"></div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-box">
+    <div class="footer-label">Key Principles</div>
+    <div class="principles-grid" id="principles"></div>
+  </div>
+</div>
+
+<script>
+const PHASE_COLORS = {
+  Base:       { accent: "#2d7a5f", dot: "#2d7a5f" },
+  Build:      { accent: "#2a5fa8", dot: "#2a5fa8" },
+  Peak:       { accent: "#c0392b", dot: "#c0392b" },
+  Recovery:   { accent: "#b8860b", dot: "#b8860b" },
+  Taper:      { accent: "#7b2fa8", dot: "#7b2fa8" },
+  "Race Prep":{ accent: "#e65100", dot: "#e65100" },
+};
+
+const FOODS = [
+  { name: "Gatorade", serving: "500ml bottle", carbs: 35, icon: "🟡", note: "Also hydrates — counts toward fluid" },
+  { name: "Dried mango", serving: "30g (~6 pieces)", carbs: 24, icon: "🥭", note: "Easy to pre-portion in a zip bag" },
+  { name: "Gummies", serving: "40g small handful", carbs: 32, icon: "🍬", note: "Fast-absorbing, great mid-climb" },
+  { name: "Nerds clusters", serving: "40g", carbs: 36, icon: "🍭", note: "Dense sugar — use for hard efforts" },
+  { name: "Granola bar", serving: "Nature Valley 2-bar pack", carbs: 29, icon: "🟫", note: "Good for steady Zone 2 riding" },
+  { name: "Rice Krispie square", serving: "~60g homemade", carbs: 45, icon: "🟨", note: "Best value — cheap, packable, effective" },
+  { name: "Medjool dates", serving: "2 dates (48g)", carbs: 36, icon: "🟤", note: "Add a pinch of salt — natural and fast" },
+  { name: "Banana", serving: "1 medium (120g)", carbs: 27, icon: "🍌", note: "Great pre-ride or first 30 min fuel" },
+  { name: "Fig bars", serving: "2 bars", carbs: 26, icon: "🟫", note: "Soft, easy to eat at pace" },
+  { name: "Salted baby potatoes", serving: "4-5 small boiled", carbs: 20, icon: "🥔", note: "Pro-level: sodium + carbs, very gut-friendly" },
+];
+
+const READS = [
+  ["📏", "Distance & elevation", "Actual vs planned"],
+  ["❤️", "Heart rate data", "Zone distribution, drift, decoupling"],
+  ["⏱", "Duration & pace", "Ride time vs moving time"],
+  ["📈", "Effort curve", "Did you negative split or fade?"],
+  ["🌡", "Temperature", "Flags hot-day fueling risk"],
+  ["🔁", "Cadence", "Pedaling efficiency trends"],
+];
+
+const FIT_INSTRUCTIONS = [
+  { device: "Garmin Connect app (iPhone/Android)", steps: [
+    "Open Garmin Connect → tap the activity",
+    "Tap ··· (More) in the top right",
+    "Tap 'Export to GPX' — OR — 'Share' → 'Export File' → choose .FIT",
+    "Save to Files app, then share here",
+  ]},
+  { device: "Garmin Connect website (desktop)", steps: [
+    "Go to connect.garmin.com → Activities",
+    "Click the activity → gear icon ⚙ → Export to FIT",
+    "Download the .fit file, then drag it into this chat",
+  ]},
+];
+
+const CHECKIN_PROMPTS = [
+  "How did your legs feel across the week? (fresh / normal / heavy / cooked)",
+  "Did you complete all planned rides, or did you skip/shorten any?",
+  "Any nutrition issues — bonking, GI problems, or things that worked well?",
+  "Any niggles, soreness, or pain worth flagging?",
+  "Overall energy off the bike this week (sleep, stress, life load)?",
+];
+
+const CHECKIN_TEMPLATE = `## Gran Fondo Weekly Check-In
+
+**Week completed:** [e.g. Week 3 – Jun 26–Jul 2]
+
+**Rides completed:**
+- Weeknight: ✅ / ❌ — distance: ___ km, elevation: ___ m, duration: ___
+- Weekend: ✅ / ❌ — distance: ___ km, elevation: ___ m, duration: ___
+- Optional: ✅ / ❌
+
+**How legs felt:** [fresh / normal / heavy / cooked]
+**Nutrition:** [what worked, what didn't, any bonking or GI issues]
+**Niggles or pain:** [none / describe]
+**Off-bike energy:** [sleep, stress, life load — brief note]
+**Garmin .fit files:** [attach the .fit files from this week's rides]
+
+Adapt my training plan for next week based on this data.`;
+
+const PHASE_SUMMARY = [
+  { phase: "Base",      weeks: "1-4",  desc: "Aerobic engine, fueling habits, weekly rhythm" },
+  { phase: "Build",     weeks: "5-8",  desc: "Climbing-specific work, threshold development" },
+  { phase: "Peak",      weeks: "9-10", desc: "Race simulation, peak volume, confidence" },
+  { phase: "Taper",     weeks: "11-12",desc: "Protect fitness, freshen legs, stay sharp" },
+  { phase: "Race Prep", weeks: "13",   desc: "Rest, carb-load, gear check, race day" },
+];
+
+const PRINCIPLES = [
+  ["🍌", "Fueling", "60-80g carbs/hour. Train your gut like a muscle — it adapts. Never skip eating on rides over 90 min."],
+  ["⏱", "Timing", "Eat every 20-25 min on hard days, 25-30 min on easy days. Set a watch alarm — do not rely on hunger."],
+  ["🥔", "Savory saves you", "After 2-3h of sweet food, your gut rebels. Salted potatoes at hour 3 is a pro trick. Try it."],
+  ["💤", "Sleep", "8 hours is a performance tool. Prioritize it over extra workouts during taper."],
+  ["🚵", "Elevation", "Do not skip climbing-specific work. Whistler's climbs are long and sustained — train for that."],
+  ["🩹", "Injury signals", "Knee or back discomfort = reduce intensity immediately. Never train through sharp pain."],
+];
+
+const WEEKS = [
+  { num:1, dates:"Jun 12-18", phase:"Base", label:"Aerobic Foundation",
+    focus:"Establish your training rhythm. Keep everything easy — this is aerobic base building, not fitness testing.",
+    rides:[
+      {type:"Weeknight (2-3h)",desc:"Steady Zone 2 ride. Flat or rolling terrain. Conversational pace throughout. 50-70 km."},
+      {type:"Weekend (4-5h)",desc:"Long Zone 2 ride. Focus on fueling every 30 min. 80-100 km. No heroics."},
+      {type:"Optional 1h",desc:"Cadence drills: 10 min @ 100+ rpm, 10 min @ 60 rpm, repeat. Builds pedaling efficiency."},
+    ],
+    fueling:{
+      goal:"Learn to eat on the bike without thinking about it. Start your eating timer at 20 min, not when you feel hungry.",
+      rides:[
+        {type:"Weeknight (2-3h)",target:"60g carbs/h — 120-180g total",water:"1.0-1.5L (2 bottles)",
+          kit:["1x Gatorade (35g) — sip steadily, finish by 1h mark","1x granola bar (29g) — eat at 25 min","1x small bag dried mango (24g) — eat at 55 min","1x gummies (32g) — eat at 1h30 if riding 3h"],
+          timing:"Eat every 25-30 min. Set a watch alert.",tip:"This week is about building the habit, not perfecting it. If you forget to eat, note it — that is the lesson."},
+        {type:"Weekend (4-5h)",target:"60g carbs/h — 240-300g total",water:"2.0-2.5L (4-5 bottles or refill en route)",
+          kit:["2x Gatorade (70g) — one per half of ride","2x Rice Krispie squares (90g) — at 30 min and 2h","1x granola bar (29g) — at 1h15","1x dried mango bag (24g) — at 3h","1x gummies (32g) — last hour boost"],
+          timing:"Eat every 25-30 min. On this ride, that is roughly 8-10 eating moments.",tip:"Carry more than you think you need. Better to bring food home than to bonk on the way."},
+        {type:"Optional 1h",target:"Water only or light snack",water:"500-750ml",
+          kit:["Water only is fine.","Optional: half a Gatorade (17g) if doing hard cadence efforts."],
+          timing:"No food required under 1h at easy intensity.",tip:"Do not overthink short rides. Save your gut for the big days."},
+      ],
+    },
+    strength:"Maintain 2x/week. Focus on glutes, core, hip flexors — cyclist-specific.",
+    metric:"Can you hold Zone 2 for the full duration without drift?",
+  },
+  { num:2, dates:"Jun 19-25", phase:"Base", label:"Aerobic Foundation",
+    focus:"Same as Week 1. Add 5-10% distance. Your body is adapting — trust the boring work.",
+    rides:[
+      {type:"Weeknight (2-3h)",desc:"Zone 2 with 2x15 min slightly harder efforts (tempo, not threshold). 55-75 km."},
+      {type:"Weekend (4-5h)",desc:"Long ride, gently hilly. Practice eating and drinking on the bike. 90-110 km."},
+      {type:"Optional 1h",desc:"Hill repeats: find a 5-8 min climb, do 4 repeats at strong-but-sustainable effort. Recovery descent."},
+    ],
+    fueling:{
+      goal:"Refine your eating intervals. You should feel no hunger at any point. If you do, you are already behind.",
+      rides:[
+        {type:"Weeknight (2-3h)",target:"60g carbs/h — 120-180g total",water:"1.0-1.5L",
+          kit:["1x Gatorade (35g) — first hour","1x Rice Krispie square (45g) — at 20 min","1x dried mango bag (24g) — at 1h","1x gummies (32g) — at 1h40 if riding 3h"],
+          timing:"Every 25 min. Eat before the tempo efforts, not during.",tip:"Eat a bigger snack 5 min before each tempo block — your gut will not cope well mid-effort."},
+        {type:"Weekend (4-5h)",target:"60g carbs/h — 240-300g total",water:"2.0-2.5L",
+          kit:["Banana before ride (27g) — eat before you clip in","2x Gatorade (70g) — throughout","2x Rice Krispie squares (90g) — at 30 min and 2h15","1x granola bar (29g) — at 1h","1x gummies (32g) — at 3h15","1x dried mango (24g) — at 4h"],
+          timing:"8-9 eating events total. Set a 25-min recurring alarm.",tip:"If it is warm, sweat rate goes up — add electrolyte tabs to a plain water bottle."},
+        {type:"Optional 1h (Hill repeats)",target:"30-40g carbs total",water:"500-750ml",
+          kit:["Half Gatorade (17g) before you start","Small gummies bag (20g) in pocket for after repeat 2"],
+          timing:"Fuel before the efforts, recover with carbs after.",tip:"Hill repeats spike intensity briefly — a little sugar right before each rep helps."},
+      ],
+    },
+    strength:"2x/week. Add single-leg press and Romanian deadlifts.",
+    metric:"Are you eating enough on the bike? You should feel satisfied, never hungry.",
+  },
+  { num:3, dates:"Jun 26-Jul 2", phase:"Base", label:"Aerobic Foundation",
+    focus:"Third week of base — your longest week yet. Weekend ride should feel manageable, not heroic.",
+    rides:[
+      {type:"Weeknight (2-3h)",desc:"Zone 2 with 3x10 min tempo blocks. 60-80 km."},
+      {type:"Weekend (4-5h)",desc:"Longest ride so far. Aim for 100-120 km. Practice your Gran Fondo nutrition plan."},
+      {type:"Optional 1h",desc:"Recovery spin. Easy 30-40 km, focus on smooth pedaling."},
+    ],
+    fueling:{
+      goal:"This week, try savory options alongside sweet. Salted potatoes at hour 3 are a revelation. Your body will thank you.",
+      rides:[
+        {type:"Weeknight (2-3h)",target:"60g carbs/h — 120-180g total",water:"1.0-1.5L",
+          kit:["1x Gatorade (35g)","1x Rice Krispie square (45g) — at 20 min","1x fig bars x2 (26g) — at 1h","1x gummies (32g) — at 1h45"],
+          timing:"Every 25 min. Eat before, during, and after the tempo blocks.",tip:"Try fig bars this week — they are softer than granola bars and easier to chew at tempo."},
+        {type:"Weekend (4-5h)",target:"60g carbs/h — 240-300g total",water:"2.0-2.5L + refill",
+          kit:["Banana before ride (27g)","2x Gatorade (70g)","2x Rice Krispie squares (90g) — at 25 min and 2h","4-5 salted baby potatoes in foil (20g) — at 3h","1x granola bar (29g) — at 1h30","1x gummies or Nerds clusters (34g) — at 4h"],
+          timing:"Every 25-30 min. The potatoes at hour 3 are worth it — savory relief from all the sweet.",tip:"Boil 5-6 small potatoes the night before. Salt them well, wrap in foil. A revelation at hour 3."},
+        {type:"Optional 1h (Recovery)",target:"Water only",water:"500ml",
+          kit:["Water only. This ride is pure recovery — no food needed."],
+          timing:"N/A",tip:"Let your gut rest. The adaptation from this week's load happens on easy days."},
+      ],
+    },
+    strength:"2x/week. Reduce weight slightly — focus on single-leg stability.",
+    metric:"How do your legs feel in hours 3-4? Note any fatigue patterns.",
+  },
+  { num:4, dates:"Jul 3-9", phase:"Recovery", label:"Adaptation Week",
+    focus:"Recovery week. Cut volume by 40%. This is where fitness is actually built — do not skip the rest.",
+    rides:[
+      {type:"Weeknight (1.5-2h)",desc:"Easy Zone 2 only. No efforts. 40-50 km."},
+      {type:"Weekend (2.5-3h)",desc:"Relaxed ride. Flat terrain preferred. 60-70 km."},
+      {type:"Optional 1h",desc:"Yoga or easy walking. Active recovery only."},
+    ],
+    fueling:{
+      goal:"Reduced rides need less fuel. Do not force-feed yourself — but do not skip eating on the 3h ride either.",
+      rides:[
+        {type:"Weeknight (1.5-2h)",target:"50g carbs/h — 75-100g total",water:"750ml-1L",
+          kit:["1x Gatorade (35g)","1x granola bar (29g) — at 30 min","Optional: dried mango (24g) at 1h if riding 2h"],
+          timing:"Every 30 min — relaxed week, relaxed intervals.",tip:"This is a good week to try a new food and see how your gut reacts at low intensity."},
+        {type:"Weekend (2.5-3h)",target:"50g carbs/h — 125-150g total",water:"1.25-1.5L",
+          kit:["1x Gatorade (35g)","1x Rice Krispie square (45g) — at 25 min","1x granola bar (29g) — at 1h15","1x dried mango (24g) — at 2h"],
+          timing:"Every 30 min.",tip:"Recovery week rides should genuinely feel easy. If you are working hard, slow down."},
+      ],
+    },
+    strength:"1x/week only. Light weights, mobility focus.",
+    metric:"You should feel fresher by Thursday. If not, take an extra easy day.",
+  },
+  { num:5, dates:"Jul 10-16", phase:"Build", label:"Climbing Introduction",
+    focus:"Now we add climbing-specific work. The Gran Fondo has 2,300m of elevation — your legs need to learn hills.",
+    rides:[
+      {type:"Weeknight (2-3h)",desc:"Hilly route with sustained climbs. 3x20 min at tempo on climbs. 55-70 km."},
+      {type:"Weekend (4-5h)",desc:"Elevation-focused long ride. Target 1,000-1,500m of climbing. 90-110 km."},
+      {type:"Optional 1h",desc:"Seated climbing practice: big gear, low cadence (60-70 rpm) on a moderate grade. Builds climbing strength."},
+    ],
+    fueling:{
+      goal:"Climbing burns more calories per km. Bump your target to 70g carbs/h. Eat before the grade steepens — not on the climb itself.",
+      rides:[
+        {type:"Weeknight (2-3h)",target:"70g carbs/h — 140-210g total",water:"1.0-1.5L",
+          kit:["1x Gatorade (35g) — sip throughout","1x Rice Krispie square (45g) — eat 5 min before first climb","1x Nerds clusters (36g) — top of climb 1, before descending","1x gummies (32g) — before climb 2","1x dried mango (24g) — top of climb 3"],
+          timing:"Eat at the TOP of climbs and before descents — easier to chew, gut can process on the way down.",tip:"Do NOT try to eat mid-climb. Breathe, suffer, then eat at the top. You will get used to this rhythm."},
+        {type:"Weekend (4-5h)",target:"70g carbs/h — 280-350g total",water:"2.0-2.5L + refills",
+          kit:["Banana before ride (27g)","2x Gatorade (70g) — one per half","3x Rice Krispie squares (135g) — at 25 min, 1h45, 3h","1x granola bar (29g) — at 1h10","4-5 salted potatoes in foil (20g) — at 2h30","1x Nerds clusters (36g) — at 3h45 (hardest section fuel)","1x gummies (32g) — final hour"],
+          timing:"Every 20-25 min. This ride is long enough that your gut needs consistent input.",tip:"On climbs this long, liquid carbs (Gatorade) are your friend — easier to absorb when intensity is high."},
+        {type:"Optional 1h (Climbing)",target:"40g carbs",water:"500-750ml",
+          kit:["Half Gatorade (17g) before start","1x small gummies (20g) at 30 min"],
+          timing:"Simple. Fuel the effort, not the duration.",tip:"At 1h of seated climbing work, you do not need much — just enough to keep legs firing."},
+      ],
+    },
+    strength:"2x/week. Add Bulgarian split squats and step-ups with load.",
+    metric:"Can you climb seated without spiking heart rate excessively?",
+  },
+  { num:6, dates:"Jul 17-23", phase:"Build", label:"Sustained Efforts",
+    focus:"Introduce longer threshold blocks. This is where the Gran Fondo's middle section will challenge you.",
+    rides:[
+      {type:"Weeknight (2-3h)",desc:"2x30 min at threshold (hard but sustainable for 30 min). Full rest between. 60-75 km."},
+      {type:"Weekend (4-5h)",desc:"Long ride with climbing. Practice negative splits — start easier, finish stronger. 100-120 km."},
+      {type:"Optional 1h",desc:"Descending practice: find a safe winding descent and ride it repeatedly. Focus on cornering and braking."},
+    ],
+    fueling:{
+      goal:"At threshold intensity, your gut slows down. Prioritize liquid and gel-like foods during hard blocks. Save solids for rest periods.",
+      rides:[
+        {type:"Weeknight (2-3h)",target:"70-75g carbs/h — 140-225g total",water:"1.0-1.5L",
+          kit:["1x Gatorade (35g) — sip during warmup and between efforts","1x Rice Krispie square (45g) — 10 min BEFORE effort 1","1x gummies (32g) — during recovery between efforts","1x Nerds clusters (36g) — 10 min BEFORE effort 2","1x dried mango (24g) — cooldown"],
+          timing:"Critical rule: eat BEFORE each threshold block, not during it.",tip:"Gummies and Nerds are ideal at high intensity — no heavy chewing, absorb fast. Save bars for easy sections."},
+        {type:"Weekend (4-5h)",target:"70g carbs/h — 280-350g total",water:"2.0-2.5L",
+          kit:["Banana before ride (27g)","2x Gatorade (70g)","2x Rice Krispie squares (90g) — at 30 min and 2h","1x granola bar (29g) — at 1h15","1x salted potatoes (20g) — at 2h45","1x Nerds clusters (36g) — at 3h30 (start of stronger finishing effort)","1x gummies (32g) — at 4h15"],
+          timing:"Every 25 min. The Nerds at 3h30 are deliberate — prime the engine for your negative split finish.",tip:"Negative splits means the second half is faster. That requires being well-fueled in the first half."},
+        {type:"Optional 1h (Descending)",target:"Water only or minimal",water:"500ml",
+          kit:["Water only. Descending is low intensity — no fueling needed."],
+          timing:"N/A",tip:"Do not eat on descents — focus on the road. Fuel before you go up, eat at the bottom."},
+      ],
+    },
+    strength:"2x/week. Maintain load.",
+    metric:"Are your threshold efforts consistent pace/power, or do you fade?",
+  },
+  { num:7, dates:"Jul 24-30", phase:"Build", label:"Volume Peak Approach",
+    focus:"Building toward your peak training weeks. Fatigue is normal — keep intensity honest, not heroic.",
+    rides:[
+      {type:"Weeknight (2-3h)",desc:"Rolling zone 2 with 4x8 min climbs at threshold. 65-80 km."},
+      {type:"Weekend (4-5h)",desc:"Target 1,500-2,000m elevation. This is your hardest weekend yet. 110-120 km."},
+      {type:"Optional 1h",desc:"Group ride simulation: ride with others or practice surge-and-recover efforts."},
+    ],
+    fueling:{
+      goal:"Your biggest training week so far. Fuel aggressively — under-eating now leads to a wasted week. Target 75g carbs/h on long days.",
+      rides:[
+        {type:"Weeknight (2-3h)",target:"70g carbs/h — 140-210g total",water:"1.0-1.5L",
+          kit:["1x Gatorade (35g)","1x Rice Krispie square (45g) — at 20 min","1x gummies (32g) — before climb block","1x Nerds clusters (36g) — mid-ride boost","1x dried mango (24g) — final 30 min"],
+          timing:"Every 20-25 min. 4 climbs means 4 pre-climb fuel moments.",tip:"Eat right before each climb. By climb 4 you will be tired — having fuel on board makes a real difference."},
+        {type:"Weekend (4-5h)",target:"75g carbs/h — 330-375g total",water:"2.5L + refills (hot weather: add electrolyte tabs)",
+          kit:["Banana before ride (27g)","2x Gatorade (70g) + electrolyte tabs in water bottles","3x Rice Krispie squares (135g) — at 20 min, 1h40, 3h10","1x granola bar (29g) — at 1h","4-5 salted potatoes (20g) — at 2h20","1x Nerds clusters (36g) — at 3h40","1x gummies (32g) — last 45 min","1x fig bars (26g) — bonus snack if hungry"],
+          timing:"Every 20-25 min. 9-10 eating moments. This is your most complex fueling day yet.",tip:"If it is a hot July day, double your sodium. Electrolyte tabs in water + Gatorade in the other bottle is the ideal combo."},
+        {type:"Optional 1h (Surge work)",target:"40g carbs",water:"500-750ml",
+          kit:["Half Gatorade before (17g)","1x gummies during (32g) — eat before surges"],
+          timing:"Pre-load before efforts.",tip:"Fast sugar (Nerds, gummies) before surges. These are short enough that liquid carbs are sufficient."},
+      ],
+    },
+    strength:"2x/week. Start tapering weights slightly.",
+    metric:"How is your nutrition holding up on 4+ hour rides? You should finish feeling hungry but not depleted.",
+  },
+  { num:8, dates:"Jul 31-Aug 6", phase:"Recovery", label:"Adaptation Week",
+    focus:"Second recovery week. You have done a big block — absorb it fully. Do not try to squeeze in extra work.",
+    rides:[
+      {type:"Weeknight (1.5-2h)",desc:"Easy spin. Zone 1-2 only. 40-50 km."},
+      {type:"Weekend (2.5-3h)",desc:"Flat or gentle terrain. Focus on form and relaxation. 60-70 km."},
+      {type:"Optional 1h",desc:"Stretch and foam roll. Consider a massage if accessible."},
+    ],
+    fueling:{
+      goal:"Recovery week. Scale food down with the rides. Focus on eating well OFF the bike — protein and sleep drive adaptation.",
+      rides:[
+        {type:"Weeknight (1.5-2h)",target:"50g carbs/h — 75-100g total",water:"750ml-1L",
+          kit:["1x Gatorade (35g)","1x granola bar (29g) — at 30 min"],
+          timing:"Every 30 min.",tip:"Focus on your recovery meal more than ride fuel this week. Protein within 30 min of finishing each ride."},
+        {type:"Weekend (2.5-3h)",target:"50g carbs/h — 125-150g total",water:"1.25-1.5L",
+          kit:["1x Gatorade (35g)","1x Rice Krispie square (45g) — at 25 min","1x dried mango (24g) — at 1h15","1x granola bar (29g) — at 2h"],
+          timing:"Every 30 min. Easy riding, relaxed eating.",tip:"This weekend ride should feel like a pleasant outing. If it does not, you need more rest."},
+      ],
+    },
+    strength:"1x/week. Mobility and activation only.",
+    metric:"You should feel noticeably fresher than Week 7. Rate your legs 1-10.",
+  },
+  { num:9, dates:"Aug 7-13", phase:"Peak", label:"Race Simulation",
+    focus:"Start simulating Gran Fondo conditions. Eat exactly what you plan to eat on race day. Ride at target pace.",
+    rides:[
+      {type:"Weeknight (2-3h)",desc:"Threshold work: 3x20 min at your sustainable race effort. 65-80 km."},
+      {type:"Weekend (5h)",desc:"Key workout: 120+ km with 1,800-2,000m elevation. Treat this like a race rehearsal. Full nutrition protocol."},
+      {type:"Optional 1h",desc:"Race-day gear check ride: test your kit, shoes, nutrition, pockets. Everything you will wear on Sep 12."},
+    ],
+    fueling:{
+      goal:"This weekend is your dress rehearsal. Use EXACTLY the foods you plan to race with. No new foods. Write down what you ate and when.",
+      rides:[
+        {type:"Weeknight (2-3h)",target:"75g carbs/h — 150-225g total",water:"1.0-1.5L",
+          kit:["1x Gatorade (35g) — first hour","1x Rice Krispie square (45g) — 10 min before effort 1","1x gummies (32g) — between efforts","1x Nerds clusters (36g) — 10 min before effort 2","1x dried mango (24g) — 10 min before effort 3","1x granola bar (29g) — cooldown"],
+          timing:"Every 20-25 min. Pre-load before each 20 min block.",tip:"At race pace, you will be eating every 20 min. Practice the rhythm now so it is automatic in September."},
+        {type:"Weekend (5h) — RACE REHEARSAL",target:"80g carbs/h — 400g total",water:"2.5-3.0L + refills at aid stations",
+          kit:["Banana before ride (27g) — eat before you clip in","3x Gatorade (105g) — one per 1.5h","3x Rice Krispie squares (135g) — at 20 min, 1h45, 3h30","1x granola bar (29g) — at 1h10","5x salted potatoes (20g) — at 2h20 (savory reset)","1x Nerds clusters (36g) — at 3h (big climb fuel)","1x gummies (32g) — at 4h","1x dried mango (24g) — at 4h30"],
+          timing:"Every 20 min — set a recurring alarm. That is roughly 15 eating events over 5h.",tip:"WRITE DOWN what you ate and when. Note anything that caused GI issues. This data shapes your race-day plan."},
+        {type:"Optional 1h (Gear check)",target:"Race-day simulation",water:"Race-day bottles",
+          kit:["Whatever you plan to carry on Sep 12. Test pocket access, jersey fit, bottle cages."],
+          timing:"Same intervals as race day.",tip:"Can you reach your back pockets while riding? Can you open bags with one hand? Fix this now, not on race morning."},
+      ],
+    },
+    strength:"2x/week. Reduce volume — keep intensity.",
+    metric:"Could you have continued for another hour? That is the Gran Fondo standard.",
+  },
+  { num:10, dates:"Aug 14-20", phase:"Peak", label:"Peak Volume",
+    focus:"Your hardest week. This is the week that builds your confidence for race day. Execute it well.",
+    rides:[
+      {type:"Weeknight (3h)",desc:"2x40 min at tempo/threshold. This is your longest threshold workout. 70-85 km."},
+      {type:"Weekend (5h)",desc:"Peak ride: aim for 120-130 km and 2,000-2,300m of elevation. You are ready for this."},
+      {type:"Optional 1h",desc:"Easy recovery spin the day after the peak ride. Legs only — keep heart rate low."},
+    ],
+    fueling:{
+      goal:"Your biggest ride of the whole training block. Fuel it like a race — 80g carbs/h. Any under-fueling will show up in the last hour.",
+      rides:[
+        {type:"Weeknight (3h)",target:"75-80g carbs/h — 225-240g total",water:"1.5L",
+          kit:["1x Gatorade (35g) — first hour","1x Rice Krispie square (45g) — before effort 1","1x Nerds clusters (36g) — between efforts","1x gummies (32g) — before effort 2","1x Rice Krispie square (45g) — cooldown","1x dried mango (24g) — final 30 min"],
+          timing:"Every 20 min. Two 40-min efforts means your gut gets a workout too — practice eating under fatigue.",tip:"By effort 2 you will be tired. Pre-loading the gummies right before it is what keeps you honest."},
+        {type:"Weekend (5h) — PEAK RIDE",target:"80g carbs/h — 400g total",water:"3L + refills",
+          kit:["Banana before ride (27g)","3x Gatorade (105g) — one per 1.5h","3x Rice Krispie squares (135g) — at 20 min, 1h50, 3h20","2x granola bars (58g) — at 1h and 2h30","5x salted potatoes (20g) — at 2h (mid-ride savory anchor)","1x Nerds clusters (36g) — at 3h45 (last big climb)","1x gummies (32g) — at 4h30","1x dried mango (24g) — at 4h"],
+          timing:"Every 20 min. Roughly 15 eating moments. You know the drill by now.",tip:"After this ride, eat a full meal within 45 min — protein and carbs. This is your most important recovery meal of the plan."},
+        {type:"Optional 1h (Recovery spin)",target:"Light fuel only",water:"500ml",
+          kit:["Water only, or half a Gatorade if legs feel hollow."],
+          timing:"N/A",tip:"The goal is blood flow, not training. Keep it genuinely easy."},
+      ],
+    },
+    strength:"1x/week only. Light and fast.",
+    metric:"After your peak weekend ride, how do you feel? Tired but satisfied = perfect.",
+  },
+  { num:11, dates:"Aug 21-27", phase:"Taper", label:"Begin Taper",
+    focus:"Taper begins. Cut volume by 30-40% but keep 2-3 short efforts to stay sharp. This is not a rest week — just less.",
+    rides:[
+      {type:"Weeknight (2h)",desc:"Zone 2 with 2x15 min at threshold to stay sharp. 50-60 km."},
+      {type:"Weekend (3-4h)",desc:"Moderate long ride. 80-90 km with some climbing. Keep it enjoyable."},
+      {type:"Optional 1h",desc:"Leg openers: 20 min easy, 4x2 min harder efforts, 20 min easy. Keeps snap in the legs."},
+    ],
+    fueling:{
+      goal:"Taper paradox: you are riding less but your body is storing glycogen. Keep eating well off the bike. On-bike fueling scales with ride length.",
+      rides:[
+        {type:"Weeknight (2h)",target:"70g carbs/h — 140g total",water:"1.0L",
+          kit:["1x Gatorade (35g)","1x Rice Krispie square (45g) — at 20 min","1x gummies (32g) — before threshold effort 2"],
+          timing:"Every 25 min.",tip:"Taper week — keep fueling sharp even as volume drops. The efforts are still real."},
+        {type:"Weekend (3-4h)",target:"65g carbs/h — 195-260g total",water:"1.5-2L",
+          kit:["1x Gatorade (35g)","2x Rice Krispie squares (90g) — at 20 min and 1h45","1x granola bar (29g) — at 1h10","1x dried mango (24g) — at 2h30","1x gummies (32g) — last 30 min"],
+          timing:"Every 25-30 min.",tip:"This ride should feel almost easy. If it does not, you need more recovery — not more training."},
+        {type:"Optional 1h (Leg openers)",target:"30-40g carbs",water:"500ml",
+          kit:["Half Gatorade (17g)","Small gummies (20g) before the 2-min efforts"],
+          timing:"Fuel the efforts, not the duration.",tip:"Leg openers are about feel, not suffering. If legs feel great, great. If not, that is normal taper."},
+      ],
+    },
+    strength:"1x/week. Light weights only.",
+    metric:"You may feel sluggish early in the week — that is normal taper blues. It passes.",
+  },
+  { num:12, dates:"Aug 28-Sep 3", phase:"Taper", label:"Deep Taper",
+    focus:"Volume drops significantly. Your fitness is locked in — now protect your legs and sleep well.",
+    rides:[
+      {type:"Weeknight (1.5h)",desc:"Easy ride with 3x5 min at threshold just to maintain feel. 35-45 km."},
+      {type:"Weekend (2.5-3h)",desc:"60-70 km relaxed ride. Some hills to confirm your legs are feeling good. No heroics."},
+      {type:"Optional 1h",desc:"Very easy spin or rest day. Listen to your body."},
+    ],
+    fueling:{
+      goal:"Short rides, but start ramping daily carb intake OFF the bike. Your muscles are priming glycogen stores for race day.",
+      rides:[
+        {type:"Weeknight (1.5h)",target:"60g carbs/h — 90g total",water:"750ml",
+          kit:["1x Gatorade (35g)","1x granola bar (29g) — at 25 min","Small gummies (20g) — before the 5-min efforts"],
+          timing:"Every 30 min.",tip:"Three weeks ago you were doing 5h peak rides. This feels easy because you are fit. Trust it."},
+        {type:"Weekend (2.5-3h)",target:"60g carbs/h — 150-180g total",water:"1.25-1.5L",
+          kit:["1x Gatorade (35g)","1x Rice Krispie square (45g) — at 20 min","1x granola bar (29g) — at 1h10","1x dried mango (24g) — at 1h50","1x gummies (32g) — optional last 30 min"],
+          timing:"Every 25-30 min.",tip:"This is your final longer ride before race day. Finish feeling fresh, not spent."},
+      ],
+    },
+    strength:"Skip or 1x very light session only.",
+    metric:"Legs should start feeling unusually good by end of week. That is taper working.",
+  },
+  { num:13, dates:"Sep 4-11", phase:"Race Prep", label:"Race Week",
+    focus:"Race week. Minimal riding. Sleep is your biggest priority. Carb-load Thu-Sat. Bike check Wednesday.",
+    rides:[
+      {type:"Mon-Wed",desc:"Rest or very easy 30-45 min spin. No efforts whatsoever."},
+      {type:"Thursday",desc:"45 min easy with 4x1 min leg openers. Your last real ride before the Fondo."},
+      {type:"Friday",desc:"Optional 20-30 min shake-out ride. Easy. Or rest."},
+      {type:"Saturday (Race Eve)",desc:"Rest. Lay out all your gear. Eat a normal-large dinner. Sleep early."},
+    ],
+    fueling:{
+      goal:"Race week is about glycogen loading OFF the bike, not on-bike fueling. Shift your focus to daily eating.",
+      rides:[
+        {type:"Mon-Wed easy spins",target:"Minimal",water:"500ml",
+          kit:["Water. Maybe half a Gatorade if spinning 45 min."],
+          timing:"N/A",tip:"These rides are just to keep legs moving. Do not fuel them like training rides."},
+        {type:"Thursday (Leg openers)",target:"30g carbs",water:"500ml",
+          kit:["Half Gatorade (17g)","Small gummies (20g) before the 1-min openers"],
+          timing:"Pre-load before efforts.",tip:"This is your last real on-bike effort. Keep it short, sharp, and done."},
+      ],
+      raceDayPlan: {
+        sections:[
+          { label:"Night Before — Sat Sep 12 eve", items:[
+            "Pasta, rice, or potato-based dinner — large portion",
+            "Moderate protein (chicken, fish) — not a steak night",
+            "Avoid high-fibre foods (beans, raw veg, bran) — GI risk",
+            "Drink 500ml extra water before bed",
+            "Lay out all gear: kit, shoes, helmet, gloves, food, bottles",
+          ]},
+          { label:"Race Morning — 3h before start", items:[
+            "Large breakfast: oatmeal + banana + toast with jam (target 150g carbs)",
+            "Coffee if that is your normal — race day is not the day to change habits",
+            "500ml water with breakfast",
+            "Small snack 60 min before start: Rice Krispie square or granola bar (45g carbs)",
+          ]},
+          { label:"On the Bike — Race Day (122km, 5-5.5h)", items:[
+            "Target: 80-90g carbs/h, roughly 450-500g total",
+            "First 30 min: hold back, let the group thin out, sip Gatorade only",
+            "Every 20 min after that: eat something — set an alarm",
+            "Pack: 3x Rice Krispie squares, 2x granola bars, 2x gummies, 1x Nerds clusters, dried mango bag",
+            "Use Gatorade at aid stations — no new drink products on race day",
+            "Salted potatoes at a mid-ride aid station if available",
+            "Never skip a feed even if you feel good — the bonk is 20 min behind the feeling",
+          ]},
+          { label:"Hydration on Race Day", items:[
+            "Target: 500-750ml fluid per hour, roughly 2.5-3.5L total",
+            "Alternate Gatorade bottle with a plain water bottle",
+            "Hot day: add electrolyte tab to one bottle per hour",
+            "Signs of under-hydration: dark urine pre-race, cramps, headache on course",
+          ]},
+        ]
+      },
+    },
+    strength:"None.",
+    metric:"Bike serviced? Nutrition packed? Wake-up alarm set? You are ready.",
+  },
+];
+
+// State
+let activeFilter = "All";
+let openWeek = null;
+let weekTabs = {};
+let fitStepsOpen = false;
+
+function init() {
+  buildPhasePills();
+  buildFoodGrid();
+  buildReadsGrid();
+  buildFitSteps();
+  buildCheckinPrompts();
+  buildTemplate();
+  buildFilters();
+  buildWeeks();
+  buildPrinciples();
+}
+
+function buildPhasePills() {
+  const el = document.getElementById('phasePills');
+  el.innerHTML = PHASE_SUMMARY.map(p => {
+    const c = PHASE_COLORS[p.phase];
+    return `<div class="phase-pill" style="border:1px solid ${c.dot}55">
+      <div class="phase-pill-header">
+        <div class="phase-dot" style="background:${c.dot}"></div>
+        <span class="phase-pill-label" style="color:${c.dot}">${p.phase} · Wks ${p.weeks}</span>
+      </div>
+      <div class="phase-pill-desc">${p.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+function buildFoodGrid() {
+  const el = document.getElementById('foodGrid');
+  el.innerHTML = FOODS.map(f => `
+    <div class="food-cell">
+      <div class="food-cell-top">
+        <span>${f.icon}</span>
+        <span class="food-name">${f.name}</span>
+        <span class="food-carbs">${f.carbs}g</span>
+      </div>
+      <div class="food-serving">${f.serving}</div>
+      <div class="food-note">${f.note}</div>
+    </div>`).join('');
+}
+
+function buildReadsGrid() {
+  const el = document.getElementById('readsGrid');
+  el.innerHTML = READS.map(([icon, label, sub]) => `
+    <div class="reads-item">
+      <span style="font-size:13px;line-height:1.2">${icon}</span>
+      <div>
+        <div class="reads-label">${label}</div>
+        <div class="reads-sub">${sub}</div>
+      </div>
+    </div>`).join('');
+}
+
+function buildFitSteps() {
+  const el = document.getElementById('fitSteps');
+  el.innerHTML = FIT_INSTRUCTIONS.map(d => `
+    <div class="fit-step-block">
+      <div class="fit-step-device">${d.device}</div>
+      ${d.steps.map((s,i) => `<div class="fit-step-line" data-n="${i+1}">${s}</div>`).join('')}
+    </div>`).join('') +
+    `<div style="font-size:10px;color:#5a8a78;font-style:italic">Tip: Export all rides from the week as separate .fit files and attach them all at once.</div>`;
+}
+
+function buildCheckinPrompts() {
+  const el = document.getElementById('checkinPrompts');
+  el.innerHTML = CHECKIN_PROMPTS.map(q => `<div class="prompt-line">${q}</div>`).join('');
+}
+
+function buildTemplate() {
+  document.getElementById('templateBox').textContent = CHECKIN_TEMPLATE;
+}
+
+function buildFilters() {
+  const phases = ["All","Base","Build","Peak","Recovery","Taper","Race Prep"];
+  const el = document.getElementById('filters');
+  el.innerHTML = phases.map(p => {
+    const c = p === "All" ? "#7aafdf" : PHASE_COLORS[p]?.dot;
+    return `<button class="filter-btn" id="filter-${p.replace(' ','-')}" onclick="setFilter('${p}')">${p}</button>`;
+  }).join('');
+  updateFilterStyles();
+}
+
+function updateFilterStyles() {
+  ["All","Base","Build","Peak","Recovery","Taper","Race Prep"].forEach(p => {
+    const btn = document.getElementById(`filter-${p.replace(' ','-')}`);
+    if (!btn) return;
+    const c = p === "All" ? "#7aafdf" : PHASE_COLORS[p]?.dot;
+    if (p === activeFilter) {
+      btn.style.borderColor = c;
+      btn.style.background = `${c}22`;
+      btn.style.color = c;
+    } else {
+      btn.style.borderColor = 'rgba(255,255,255,0.15)';
+      btn.style.background = 'rgba(255,255,255,0.04)';
+      btn.style.color = '#8aaccb';
+    }
+  });
+}
+
+function setFilter(phase) {
+  activeFilter = phase;
+  openWeek = null;
+  updateFilterStyles();
+  buildWeeks();
+}
+
+function buildWeeks() {
+  const filtered = activeFilter === "All" ? WEEKS : WEEKS.filter(w => w.phase === activeFilter);
+  const el = document.getElementById('weeks');
+  el.innerHTML = filtered.map(w => buildWeekCard(w)).join('');
+}
+
+function buildWeekCard(w) {
+  const c = PHASE_COLORS[w.phase];
+  const isOpen = openWeek === w.num;
+  const tab = weekTabs[w.num] || 'training';
+  return `
+  <div class="week-card${isOpen ? ' open' : ''}" id="week-${w.num}" style="${isOpen ? `border-color:${c.accent}55` : ''}">
+    <button class="week-header" onclick="toggleWeek(${w.num})">
+      <div class="week-num" style="background:${c.accent}22;border:1.5px solid ${c.accent}88;color:${c.accent}">${w.num}</div>
+      <div class="week-meta">
+        <div class="week-title-row">
+          <span class="week-title">${w.label}</span>
+          <span class="week-phase-badge" style="background:${c.accent}22;color:${c.accent}">${w.phase}</span>
+        </div>
+        <div class="week-dates">${w.dates}</div>
+      </div>
+      <div class="week-chevron" style="color:${c.accent}">›</div>
+    </button>
+    ${isOpen ? `
+    <div class="week-body">
+      <div class="tab-bar" style="border-color:${c.accent}22">
+        <button class="tab-btn${tab==='training'?' active':''}" style="${tab==='training'?`color:${c.accent}`:'color:#5a8aaa'}" onclick="setWeekTab(${w.num},'training')">🚴 Training</button>
+        <button class="tab-btn${tab==='fueling'?' active':''}" style="${tab==='fueling'?`color:${c.accent}`:'color:#5a8aaa'}" onclick="setWeekTab(${w.num},'fueling')">🍌 Fueling</button>
+      </div>
+      ${tab==='training' ? buildTrainingTab(w, c) : buildFuelingTab(w, c)}
+    </div>` : ''}
+  </div>`;
+}
+
+function buildTrainingTab(w, c) {
+  return `<div class="tab-panel active">
+    <div class="focus-box" style="background:${c.accent}11;border-color:${c.accent};color:#ccdde8">${w.focus}</div>
+    <div class="section-label">Rides</div>
+    ${w.rides.map(r => `
+      <div class="ride-item">
+        <div class="ride-dot" style="background:${c.dot}"></div>
+        <div>
+          <div class="ride-type" style="color:${c.accent}">${r.type}</div>
+          <div class="ride-desc">${r.desc}</div>
+        </div>
+      </div>`).join('')}
+    <div class="info-row" style="margin-top:8px">
+      <span>💪</span>
+      <div>
+        <div class="info-row-label">Strength Training</div>
+        ${w.strength}
+      </div>
+    </div>
+    <div class="info-row">
+      <span>✓</span>
+      <div>
+        <div class="info-row-label">Week Check-In</div>
+        ${w.metric}
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildFuelingTab(w, c) {
+  let raceDay = '';
+  if (w.fueling.raceDayPlan) {
+    raceDay = `<div class="race-day-label">Race Day Nutrition Plan — Sep 12</div>` +
+      w.fueling.raceDayPlan.sections.map(s => `
+        <div class="race-section">
+          <div class="race-section-header">${s.label}</div>
+          <div class="race-section-body">
+            ${s.items.map(i => `<div class="race-item">${i}</div>`).join('')}
+          </div>
+        </div>`).join('');
+  }
+  return `<div class="tab-panel active">
+    <div class="fueling-goal">${w.fueling.goal}</div>
+    ${w.fueling.rides.map(r => `
+      <div class="ride-fuel">
+        <div class="ride-fuel-header" style="background:${c.accent}18;border-color:${c.accent}22">
+          <span class="ride-fuel-name" style="color:${c.accent}">${r.type}</span>
+          <span class="fuel-badge green">${r.target}</span>
+          <span class="fuel-badge blue">Water: ${r.water}</span>
+        </div>
+        <div class="ride-fuel-body">
+          <div class="pack-label">Pack</div>
+          ${r.kit.map(item => `<div class="kit-item">${item}</div>`).join('')}
+          <div class="timing-row">Timing: ${r.timing}</div>
+          <div class="tip-row">Tip: ${r.tip}</div>
+        </div>
+      </div>`).join('')}
+    ${raceDay}
+  </div>`;
+}
+
+function buildPrinciples() {
+  const el = document.getElementById('principles');
+  el.innerHTML = PRINCIPLES.map(([icon, title, text]) => `
+    <div class="principle">
+      <span class="principle-icon">${icon}</span>
+      <div>
+        <div class="principle-title">${title}</div>
+        <div class="principle-text">${text}</div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleWeek(num) {
+  openWeek = openWeek === num ? null : num;
+  buildWeeks();
+  if (openWeek) {
+    setTimeout(() => {
+      const el = document.getElementById(`week-${num}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+}
+
+function setWeekTab(num, tab) {
+  weekTabs[num] = tab;
+  buildWeeks();
+}
+
+function togglePanel(contentId, btnId, variant) {
+  const content = document.getElementById(contentId);
+  const btn = document.getElementById(btnId);
+  const isOpen = content.classList.contains('open');
+  const toggleEl = document.getElementById(contentId === 'foods' ? 'foodToggle' : 'checkinToggle');
+  if (isOpen) {
+    content.classList.remove('open');
+    btn.classList.remove('open');
+    toggleEl.textContent = 'show';
+  } else {
+    content.classList.add('open');
+    btn.classList.add('open');
+    toggleEl.textContent = 'hide';
+  }
+}
+
+function toggleFitSteps() {
+  fitStepsOpen = !fitStepsOpen;
+  const el = document.getElementById('fitSteps');
+  const chevron = document.getElementById('fitChevron');
+  el.classList.toggle('open', fitStepsOpen);
+  chevron.textContent = fitStepsOpen ? '▲' : '▼';
+}
+
+function copyTemplate() {
+  const text = document.getElementById('templateBox').textContent;
+  const btn = document.getElementById('copyBtn');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy template'; btn.classList.remove('copied'); }, 2000);
+    });
+  } else {
+    // Fallback for iOS
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy template'; btn.classList.remove('copied'); }, 2000);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
